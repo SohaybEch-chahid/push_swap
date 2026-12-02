@@ -32,7 +32,7 @@ typedef struct
 typedef struct
 {
 	int		disorder;
-	char	strategy[20];
+	char	strategy[30];
 	int		total_ops;
 	int op[11]; /// allocation bench init
 }			bench;
@@ -58,7 +58,7 @@ void	printf_stack(stack *stack); // hadi at7ayed a debugg
 void		ft_free_stack(stack *stack);
 t_list		*peek(stack *stack);
 // bench functions
-bench		*bench_init(stack *stackA);
+bench		*bench_init(stack *stackA, t_options *op);
 void		print_bench(bench *benvar);
 
 // opeations push.c
