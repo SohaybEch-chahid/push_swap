@@ -6,11 +6,7 @@
 /*   By: youmali <youmali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 17:52:47 by youmali           #+#    #+#             */
-<<<<<<< HEAD
-/*   Updated: 2026/12/02 19:59:12 by youmali          ###   ########.fr       */
-=======
 /*   Updated: 2026/12/02 20:08:58 by sech-cha         ###   ########.fr       */
->>>>>>> acf68d6 (last commit)
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,16 +32,6 @@ bench	*bench_init(stack *stackA)
 
 void	print_bench(bench *benvar)
 {
-<<<<<<< HEAD
-
-	ft_printf("[bench] disorder: %d%\n",benvar->disorder);
-	ft_printf("[bench] strategy: %s\n", benvar->strategy);
-	ft_printf("[bench] total_ops: %d\n", benvar->total_ops);
-	ft_printf("[bench] sa: %d sb: %d ss: %d pa: %d pb: %d\n",benvar->op[sa], benvar->op[sb], benvar->op[ss], benvar->op[pa], benvar->op[pb]);
-    ft_printf("[bench] ra: %d rb: %d rr: %d rra: %d rrb: %d rrr: %d\n",benvar->op[ra], benvar->op[rb], benvar->op[rrs], benvar->op[rra], benvar->op[rrb], benvar->op[rrr]);
-
-}   
-=======
 	ft_printf("[bench] disorder: %d%\n", benvar->disorder);
 	ft_printf("[bench] strategy: %s\n", benvar->strategy);
 	ft_printf("[bench] total_ops: %d\n", benvar->total_ops);
@@ -55,4 +41,3 @@ void	print_bench(bench *benvar)
 		benvar->op[ra], benvar->op[rb], benvar->op[rr], benvar->op[rra],
 		benvar->op[rrb], benvar->op[rrr]);
 }
->>>>>>> acf68d6 (last commit)
