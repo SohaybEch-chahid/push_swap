@@ -1,0 +1,2 @@
+[bench] disorder:0%
+[bench] strategy:none[bench] total_ops:7784

@@ -1,0 +1,8 @@
+By the end of this tutorial, you should be able to:
+1. Understand what time and space complexity actually mean.
+2. Calculate complexity mathematically instead of guessing.
+3. Analyze loops, nested loops, recursion, and arrays.
+4. Understand Big O, Big Omega, and Big Theta.
+5. Calculate the best, average, and worst cases.
+6. Analyze sorting algorithms such as Selection Sort, Insertion Sort, Merge Sort, Quick Sort, and Radix Sort.
+7. Calculate the complexity of your own C functions.
