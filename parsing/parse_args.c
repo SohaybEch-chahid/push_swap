@@ -6,7 +6,7 @@
 /*   By: youmali <youmali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 16:50:30 by sech-cha          #+#    #+#             */
-/*   Updated: 2026/12/02 18:57:34 by sech-cha         ###   ########.fr       */
+/*   Updated: 2026/12/03 02:11:33 by sech-cha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,37 +51,39 @@ static void	ft_set_option(char *arg, t_options *options)
 		options->adaptive = 1;
 }
 
+static int	ft_apply_option(char *arg, t_options *options, int *selected)
+{
+	if (!ft_strncmp(arg, "--bench", 8))
+	{
+		if (options->bench)
+			return (0);
+		options->bench = 1;
+		return (1);
+	}
+	if (*selected)
+		return (0);
+	*selected = 1;
+	options->adaptive = 0;
+	ft_set_option(arg, options);
+	return (1);
+}
+
 int	ft_parse_options(int ac, char **av, t_options *options)
 {
 	int	i;
-	int	strategy_selected;
-	int	bench_selected;
+	int	selected;
 
 	ft_init_options(options);
 	i = 1;
-	strategy_selected = 0;
-	bench_selected = 0;
+	selected = 0;
 	while (i < ac)
 	{
 		if (av[i][0] == '-' && av[i][1] == '-')
 		{
 			if (!ft_is_option(av[i]))
 				return (0);
-			if (!ft_strncmp(av[i], "--bench", 8))
-			{
-				if (bench_selected == 1)
-					return (0);
-				bench_selected = 1;
-				options->bench = 1;
-			}
-			else
-			{
-				if (strategy_selected == 1)
-					return (0);
-				strategy_selected = 1;
-				options->adaptive = 0;
-				ft_set_option(av[i], options);
-			}
+			if (!ft_apply_option(av[i], options, &selected))
+				return (0);
 		}
 		i++;
 	}

@@ -6,7 +6,7 @@
 /*   By: youmali <youmali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/19 15:12:45 by sech-cha          #+#    #+#             */
-/*   Updated: 2026/12/01 00:24:59 by youmali          ###   ########.fr       */
+/*   Updated: 2026/12/03 02:05:46 by sech-cha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,4 +38,3 @@ t_list	*ft_lstmap(t_list *lst, int (*f)(int), void (*del)(int))
 	}
 	return (new_lst);
 }
-
