@@ -59,7 +59,7 @@ The project is made of two programs:
 
 ```bash
 make          # builds push_swap
-make bonus    # builds checker (if provided as a bonus rule in the Makefile)
+make bonus    # builds checker
 make clean    # removes object files
 make fclean   # removes object files and binaries
 make re       # full rebuild
