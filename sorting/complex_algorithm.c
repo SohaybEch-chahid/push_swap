@@ -6,13 +6,14 @@
 /*   By: youmali <youmali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 09:11:35 by youmali           #+#    #+#             */
-/*   Updated: 2026/12/02 16:04:05 by sech-cha         ###   ########.fr       */
+/*   Updated: 2026/12/03 01:28:00 by sech-cha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	radix_sort(stack *stackA, stack *stackB, bench *benvar, int nshift)
+void	radix_sort(t_stack *stackA, t_stack *stackB, t_bench *benvar,
+		int nshift)
 {
 	t_list	*curr;
 	int		n;

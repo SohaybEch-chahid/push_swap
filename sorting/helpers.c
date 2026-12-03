@@ -6,13 +6,13 @@
 /*   By: youmali <youmali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 03:47:48 by youmali           #+#    #+#             */
-/*   Updated: 2026/12/01 04:02:53 by youmali          ###   ########.fr       */
+/*   Updated: 2026/12/03 01:28:16 by sech-cha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	assign_index(stack *stack)
+void	assign_index(t_stack *stack)
 {
 	t_list	*curr;
 	t_list	*curr2;

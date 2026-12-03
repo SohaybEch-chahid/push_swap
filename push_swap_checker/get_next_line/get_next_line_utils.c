@@ -6,34 +6,35 @@
 /*   By: sech-cha <sech-cha@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 15:26:08 by sech-cha          #+#    #+#             */
-/*   Updated: 2026/11/30 12:16:04 by sech-cha         ###   ########.fr       */
+/*   Updated: 2026/12/03 01:36:34 by sech-cha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_line.h"
 #include "../../Libft/libft.h"
+#include "get_next_line.h"
 
 char	*ft_str_join(char *s1, char *s2)
 {
 	char	*join;
-	int		i;
-	int		j;
+	size_t	l1;
+	size_t	l2;
 
 	if (!s1 && !s2)
 		return (NULL);
-	join = malloc(ft_strlen(s1) + ft_strlen(s2) + 1);
+	l1 = 0;
+	l2 = 0;
+	if (s1)
+		l1 = ft_strlen(s1);
+	if (s2)
+		l2 = ft_strlen(s2);
+	join = malloc(l1 + l2 + 1);
 	if (!join)
 		return (NULL);
-	i = 0;
-	while (s1 && s1[i])
-	{
-		join[i] = s1[i];
-		i++;
-	}
-	j = 0;
-	while (s2 && s2[j])
-		join[i++] = s2[j++];
-	join[i] = '\0';
+	if (s1)
+		ft_memcpy(join, s1, l1);
+	if (s2)
+		ft_memcpy(join + l1, s2, l2);
+	join[l1 + l2] = '\0';
 	return (join);
 }
 

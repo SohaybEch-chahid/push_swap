@@ -6,13 +6,13 @@
 /*   By: sech-cha <sech-cha@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 16:50:24 by sech-cha          #+#    #+#             */
-/*   Updated: 2026/12/01 16:19:28 by sech-cha         ###   ########.fr       */
+/*   Updated: 2026/12/03 01:31:29 by sech-cha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-int	ft_check_duplicates(stack *data)
+int	ft_check_duplicates(t_stack *data)
 {
 	t_list	*current;
 	t_list	*runner;

@@ -6,7 +6,7 @@
 /*   By: youmali <youmali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 06:12:30 by youmali           #+#    #+#             */
-/*   Updated: 2026/12/01 22:28:43 by sech-cha         ###   ########.fr       */
+/*   Updated: 2026/12/03 01:29:16 by sech-cha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ int	ft_sqrt(int n)
 	return (i - 1);
 }
 
-int	return_position_range(stack *stack, int bottom, int top)
+int	return_position_range(t_stack *stack, int bottom, int top)
 {
 	int		pos;
 	t_list	*curr;
@@ -39,7 +39,7 @@ int	return_position_range(stack *stack, int bottom, int top)
 	return (-1);
 }
 
-void	make_chunks(stack *stackA, stack *stackB, bench *benvar)
+void	make_chunks(t_stack *stackA, t_stack *stackB, t_bench *benvar)
 {
 	t_list	*curr;
 	int		i;
@@ -68,7 +68,7 @@ void	make_chunks(stack *stackA, stack *stackB, bench *benvar)
 	}
 }
 
-void	chunk_sort(stack *stackA, stack *stackB, bench *benvar)
+void	chunk_sort(t_stack *stackA, t_stack *stackB, t_bench *benvar)
 {
 	int		tmp;
 	t_list	*curr;

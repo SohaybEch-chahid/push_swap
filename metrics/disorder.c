@@ -6,13 +6,13 @@
 /*   By: youmali <youmali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 20:26:57 by sech-cha          #+#    #+#             */
-/*   Updated: 2026/12/01 09:34:57 by youmali          ###   ########.fr       */
+/*   Updated: 2026/12/03 01:34:46 by sech-cha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-double	ft_disorder(stack *stack)
+double	ft_disorder(t_stack *stack)
 {
 	t_list	*current;
 	t_list	*next;

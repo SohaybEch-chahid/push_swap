@@ -6,13 +6,13 @@
 /*   By: sech-cha <sech-cha@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 15:47:14 by sech-cha          #+#    #+#             */
-/*   Updated: 2026/12/01 15:56:20 by sech-cha         ###   ########.fr       */
+/*   Updated: 2026/12/03 01:32:47 by sech-cha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	reverse_rotate_helper(stack *stack)
+void	reverse_rotate_helper(t_stack *stack)
 {
 	t_list	*node;
 	t_list	*node2;
@@ -30,7 +30,7 @@ void	reverse_rotate_helper(stack *stack)
 	stack->length--;
 }
 
-void	reverse_rotate_a(stack *stackA, bench *benvar)
+void	reverse_rotate_a(t_stack *stackA, t_bench *benvar)
 {
 	t_list	*node;
 	t_list	*node2;
@@ -53,7 +53,7 @@ void	reverse_rotate_a(stack *stackA, bench *benvar)
 	benvar->op[rra]++;
 }
 
-void	reverse_rotate_b(stack *stackB, bench *benvar)
+void	reverse_rotate_b(t_stack *stackB, t_bench *benvar)
 {
 	t_list	*node;
 	t_list	*node2;
@@ -76,7 +76,7 @@ void	reverse_rotate_b(stack *stackB, bench *benvar)
 	benvar->op[rrb]++;
 }
 
-void	reverse_rotate_rrr(stack *stackA, stack *stackB, bench *benvar)
+void	reverse_rotate_rrr(t_stack *stackA, t_stack *stackB, t_bench *benvar)
 {
 	reverse_rotate_helper(stackA);
 	reverse_rotate_helper(stackB);
@@ -86,5 +86,3 @@ void	reverse_rotate_rrr(stack *stackA, stack *stackB, bench *benvar)
 	benvar->op[rrr]++;
 	benvar->total_ops++;
 }
-
-

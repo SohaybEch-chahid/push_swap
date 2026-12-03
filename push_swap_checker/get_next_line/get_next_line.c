@@ -6,12 +6,11 @@
 /*   By: sech-cha <sech-cha@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 15:21:14 by sech-cha          #+#    #+#             */
-/*   Updated: 2026/11/30 12:16:19 by sech-cha         ###   ########.fr       */
+/*   Updated: 2026/12/03 01:04:52 by sech-cha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
-#include "../../Libft/libft.h"
 
 char	*read_buffer(int fd, char *stash, char *buffer)
 {

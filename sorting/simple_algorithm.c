@@ -6,13 +6,13 @@
 /*   By: youmali <youmali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 03:40:22 by youmali           #+#    #+#             */
-/*   Updated: 2026/12/01 21:10:42 by sech-cha         ###   ########.fr       */
+/*   Updated: 2026/12/03 01:29:48 by sech-cha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-int	return_number_position(stack *stack, int smallindex)
+int	return_number_position(t_stack *stack, int smallindex)
 {
 	int		pos;
 	t_list	*curr;
@@ -29,7 +29,7 @@ int	return_number_position(stack *stack, int smallindex)
 	return (pos);
 }
 
-void	selection_sort(stack *stackA, stack *stackB, bench *benvar)
+void	selection_sort(t_stack *stackA, t_stack *stackB, t_bench *benvar)
 {
 	t_list	*curr;
 	int		pos;

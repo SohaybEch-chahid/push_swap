@@ -6,7 +6,7 @@
 /*   By: sech-cha <sech-cha@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 16:50:34 by sech-cha          #+#    #+#             */
-/*   Updated: 2026/12/01 16:47:38 by sech-cha         ###   ########.fr       */
+/*   Updated: 2026/12/03 01:31:12 by sech-cha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,9 +34,9 @@ static int	ft_valid_number(char *str)
 
 static int	ft_in_range(char *str)
 {
-	long nb;
-	int			i;
-	int			sign;
+	long	nb;
+	int		i;
+	int		sign;
 
 	i = 0;
 	sign = 1;
@@ -57,7 +57,7 @@ static int	ft_in_range(char *str)
 	return (nb <= INT_MAX);
 }
 
-static int	ft_append_number(stack *s, int nb)
+static int	ft_append_number(t_stack *s, int nb)
 {
 	t_list	*node;
 	t_list	*last;
@@ -96,7 +96,7 @@ void	ft_free_split(char **split)
 	free(split);
 }
 
-int	ft_parse_numbers(stack *stack, char *str)
+int	ft_parse_numbers(t_stack *stack, char *str)
 {
 	char	**numbers;
 	int		i;

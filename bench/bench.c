@@ -6,40 +6,37 @@
 /*   By: youmali <youmali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 17:52:47 by youmali           #+#    #+#             */
-/*   Updated: 2026/12/02 22:09:46 by youmali          ###   ########.fr       */
+/*   Updated: 2026/12/03 01:45:41 by sech-cha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../ft_printf/ft_printf.h"
 #include "../push_swap.h"
 
-char *return_complexity(bench *benvar, t_options *op)
+char	*return_complexity(t_bench *benvar, t_options *op)
 {
 	if (op->adaptive)
 	{
-		if(benvar->disorder < 20)
+		if (benvar->disorder < 20)
 			return ("O(n²)");
-		else if(benvar->disorder < 50)
+		else if (benvar->disorder < 50)
 			return ("O(n√n)");
-		else 
+		else
 			return ("O(n log n)");
 	}
 	return (NULL);
 }
 
-
-bench	*bench_init(stack *stackA, t_options *op)
+t_bench	*bench_init(t_stack *stack, t_options *op)
 {
-	bench	*bench_var;
-	int		i;
-	char *comp;
+	t_bench		*bench_var;
+	const char	*cx;
 
-	i = 0;
-	bench_var = malloc(sizeof(bench));
+	bench_var = malloc(sizeof(t_bench));
 	if (!bench_var)
 		return (NULL);
-	bench_var->disorder = ft_disorder(stackA) * 100;
-	ft_bzero(bench_var->strategy,30);
+	bench_var->disorder = ft_disorder(stack) * 100;
+	ft_bzero(bench_var->strategy, 30);
 	if (op->simple)
 		ft_memcpy(bench_var->strategy, "Simple / O(n²)", 15);
 	else if (op->medium)
@@ -49,21 +46,19 @@ bench	*bench_init(stack *stackA, t_options *op)
 	else if (op->adaptive)
 	{
 		ft_memcpy(bench_var->strategy, "Adaptive / ", 11);
-		comp  = return_complexity(bench_var, op);
-        ft_memcpy(bench_var->strategy + 11, comp, 11);
+		cx = return_complexity(bench_var, op);
+		ft_memcpy(bench_var->strategy + 11, cx, ft_strlen(cx) + 1);
 	}
-	
 	bench_var->total_ops = 0;
-	while (i < 11)
-		bench_var->op[i++] = 0;
+	ft_bzero(bench_var->op, sizeof(bench_var->op));
 	return (bench_var);
 }
 
-void	print_bench(bench *benvar)
+void	print_bench(t_bench *benvar)
 {
 	if (!benvar)
 		return ;
-	ft_printf("[bench] disorder: %d%\n", benvar->disorder);
+	ft_printf("[bench] disorder: %d%%\n", benvar->disorder);
 	ft_printf("[bench] strategy: %s\n", benvar->strategy);
 	ft_printf("[bench] total_ops: %d\n", benvar->total_ops);
 	ft_printf("[bench] sa: %d sb: %d ss: %d pa: %d pb: %d\n", benvar->op[sa],
@@ -72,4 +67,3 @@ void	print_bench(bench *benvar)
 		benvar->op[ra], benvar->op[rb], benvar->op[rr], benvar->op[rra],
 		benvar->op[rrb], benvar->op[rrr]);
 }
-

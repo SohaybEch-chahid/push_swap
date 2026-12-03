@@ -6,13 +6,13 @@
 /*   By: sech-cha <sech-cha@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 15:45:08 by sech-cha          #+#    #+#             */
-/*   Updated: 2026/12/01 15:54:57 by sech-cha         ###   ########.fr       */
+/*   Updated: 2026/12/03 01:34:31 by sech-cha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	swap_helper(stack *stack)
+void	swap_helper(t_stack *stack)
 {
 	t_list	*node;
 	t_list	*node2;
@@ -27,7 +27,7 @@ void	swap_helper(stack *stack)
 	push(stack, node2);
 }
 
-void	swap_a(stack *stackA, bench *benvar)
+void	swap_a(t_stack *stackA, t_bench *benvar)
 {
 	t_list	*node;
 	t_list	*node2;
@@ -46,7 +46,8 @@ void	swap_a(stack *stackA, bench *benvar)
 	benvar->op[sa]++;
 	benvar->total_ops++;
 }
-void	swap_b(stack *stackB, bench *benvar)
+
+void	swap_b(t_stack *stackB, t_bench *benvar)
 {
 	t_list	*node;
 	t_list	*node2;
@@ -66,7 +67,7 @@ void	swap_b(stack *stackB, bench *benvar)
 	benvar->total_ops++;
 }
 
-void	swap_ss(stack *stackA, stack *stackB, bench *benvar)
+void	swap_ss(t_stack *stackA, t_stack *stackB, t_bench *benvar)
 {
 	swap_helper(stackA);
 	swap_helper(stackB);
