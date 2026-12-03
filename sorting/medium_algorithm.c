@@ -6,7 +6,7 @@
 /*   By: youmali <youmali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 06:12:30 by youmali           #+#    #+#             */
-/*   Updated: 2026/12/03 01:29:16 by sech-cha         ###   ########.fr       */
+/*   Updated: 2026/12/03 21:35:15 by sech-cha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ int	return_position_range(t_stack *stack, int bottom, int top)
 	return (-1);
 }
 
-void	make_chunks(t_stack *stackA, t_stack *stackB, t_bench *benvar)
+void	make_chunks(t_stack *stacka, t_stack *stackb, t_bench *benvar)
 {
 	t_list	*curr;
 	int		i;
@@ -47,51 +47,49 @@ void	make_chunks(t_stack *stackA, t_stack *stackB, t_bench *benvar)
 	int		chunk_size;
 
 	i = 1;
-	chunk_size = ft_sqrt(stackA->length);
-	while (stackA->length)
+	chunk_size = ft_sqrt(stacka->length);
+	while (stacka->length)
 	{
-		curr = peek(stackA);
+		curr = peek(stacka);
 		if (curr->index <= chunk_size * i)
-			push_b(stackA, stackB, benvar);
+			push_b(stacka, stackb, benvar);
 		else
 		{
-			pos = return_position_range(stackA, (chunk_size * (i - 1)),
+			pos = return_position_range(stacka, (chunk_size * (i - 1)),
 					chunk_size * i);
-			if (pos <= stackA->length / 2)
-				rotate_a(stackA, benvar);
+			if (pos <= stacka->length / 2)
+				rotate_a(stacka, benvar);
 			else
-				reverse_rotate_a(stackA, benvar);
+				reverse_rotate_a(stacka, benvar);
 		}
-		if (return_position_range(stackA, (chunk_size * (i - 1)), chunk_size
+		if (return_position_range(stacka, (chunk_size * (i - 1)), chunk_size
 				* i) == -1)
 			i++;
 	}
 }
 
-void	chunk_sort(t_stack *stackA, t_stack *stackB, t_bench *benvar)
+void	chunk_sort(t_stack *stacka, t_stack *stackb, t_bench *benvar)
 {
 	int		tmp;
 	t_list	*curr;
 	int		pos;
-	int		chunk_size;
 
-	chunk_size = ft_sqrt(stackB->length);
-	make_chunks(stackA, stackB, benvar);
-	tmp = stackB->length - 1;
-	curr = peek(stackB);
-	while (stackB->length)
+	make_chunks(stacka, stackb, benvar);
+	tmp = stackb->length - 1;
+	curr = peek(stackb);
+	while (stackb->length)
 	{
 		while (curr->index != tmp)
 		{
-			pos = return_number_position(stackB, tmp);
-			if (pos <= stackB->length / 2)
-				rotate_b(stackB, benvar);
+			pos = return_number_position(stackb, tmp);
+			if (pos <= stackb->length / 2)
+				rotate_b(stackb, benvar);
 			else
-				reverse_rotate_b(stackB, benvar);
-			curr = peek(stackB);
+				reverse_rotate_b(stackb, benvar);
+			curr = peek(stackb);
 		}
-		push_a(stackA, stackB, benvar);
+		push_a(stacka, stackb, benvar);
 		tmp--;
-		curr = peek(stackB);
+		curr = peek(stackb);
 	}
 }

@@ -6,7 +6,7 @@
 /*   By: sech-cha <sech-cha@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 01:05:45 by sech-cha          #+#    #+#             */
-/*   Updated: 2026/12/03 01:50:55 by sech-cha         ###   ########.fr       */
+/*   Updated: 2026/12/03 21:23:59 by sech-cha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,8 @@ int	main(int argc, char **argv)
 	bench = NULL;
 	if (options->bench)
 		bench = bench_init(a, options);
-	ft_sort(a, b, bench, options);
+	if (ft_disorder(a) != 0.0)
+		ft_sort(a, b, bench, options);
 	if (options->bench)
 		print_bench(bench);
 	ft_cleanup(a, b, bench, options);

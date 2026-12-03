@@ -6,32 +6,34 @@
 /*   By: youmali <youmali@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 09:11:35 by youmali           #+#    #+#             */
-/*   Updated: 2026/12/03 01:28:00 by sech-cha         ###   ########.fr       */
+/*   Updated: 2026/12/03 21:36:17 by sech-cha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	radix_sort(t_stack *stackA, t_stack *stackB, t_bench *benvar,
+void	radix_sort(t_stack *stacka, t_stack *stackb, t_bench *benvar,
 		int nshift)
 {
 	t_list	*curr;
 	int		n;
 	int		i;
 
-	n = stackA->length;
+	n = stacka->length;
 	i = 0;
 	while (i != n)
 	{
-		curr = stackA->head;
+		curr = stacka->head;
 		if (curr->index & (1 << nshift))
-			rotate_a(stackA, benvar);
+			rotate_a(stacka, benvar);
 		else
-			push_b(stackA, stackB, benvar);
+			push_b(stacka, stackb, benvar);
 		i++;
 	}
-	while (stackB->length)
-		push_a(stackA, stackB, benvar);
-	if (stackA->length >> nshift)
-		radix_sort(stackA, stackB, benvar, nshift + 1);
+	while (stackb->length)
+		push_a(stacka, stackb, benvar);
+	if (ft_disorder(stacka) == 0.0)
+		return ;
+	if (stacka->length >> nshift)
+		radix_sort(stacka, stackb, benvar, nshift + 1);
 }
