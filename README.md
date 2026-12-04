@@ -164,9 +164,9 @@ After the pass, push everything from `b` back to `a` and move to the next bit. B
 
 ### References
 
-- [push_swap subject, 42 intranet](https://projects.intra.42.fr/) (project PDF)
-- [Selection sort, Wikipedia](https://en.wikipedia.org/wiki/Selection_sort)
-- [Radix sort, Wikipedia](https://sortingalgos.miraheze.org/wiki/Radix_Sort_(LSD))
+- [Selection sort](https://www.geeksforgeeks.org/dsa/selection-sort-algorithm-2/)
+- [Chunk sort](https://github.com/leogaudin/push_swap)
+- [Radix sort](https://sortingalgos.miraheze.org/wiki/Radix_Sort_(LSD))
 
 ### Use of AI
 
