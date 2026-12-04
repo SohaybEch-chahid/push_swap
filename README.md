@@ -166,11 +166,7 @@ After the pass, push everything from `b` back to `a` and move to the next bit. B
 
 - [push_swap subject, 42 intranet](https://projects.intra.42.fr/) (project PDF)
 - [Selection sort, Wikipedia](https://en.wikipedia.org/wiki/Selection_sort)
-- [Radix sort, Wikipedia](https://en.wikipedia.org/wiki/Radix_sort)
-- [Sorting algorithms visualized, VisuAlgo](https://visualgo.net/en/sorting)
-- [Big-O cheat sheet](https://www.bigocheatsheet.com/)
-- [Inversion (discrete mathematics), Wikipedia](https://en.wikipedia.org/wiki/Inversion_(discrete_mathematics)) (basis of the disorder metric)
-- [push_swap visualizer (community tool)](https://github.com/o-reo/push_swap_visualizer)
+- [Radix sort, Wikipedia](https://sortingalgos.miraheze.org/wiki/Radix_Sort_(LSD))
 
 ### Use of AI
 
